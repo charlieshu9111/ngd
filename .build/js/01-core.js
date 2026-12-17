@@ -1,5 +1,8 @@
 /* ============================================================
- * NGD v2 · 01 核心：常量、文档、状态、工具函数
+ * NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
  * ============================================================ */
 const NS='http://www.w3.org/2000/svg';
 const $=id=>document.getElementById(id);

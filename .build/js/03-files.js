@@ -1,5 +1,8 @@
 /* ============================================================
- * NGD v2 · 03 工程文件、剪贴板、框选拾取、权重/偏置
+ * NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
  * ============================================================ */
 function updateProjectName(){$('projName').textContent=projectName||'未命名.ngd'}
 function downloadFile(filename,content,mime='application/json'){

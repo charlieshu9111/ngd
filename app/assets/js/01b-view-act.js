@@ -1,5 +1,8 @@
 /* ============================================================
- * NGD v2 · 01b 坐标换算与激活函数表达式编译
+ * NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
  * ============================================================ */
 // 用 SVG 原生矩阵做屏幕→画布换算，自动覆盖 viewBox 原点/缩放/居中留白
 const _pt=svg.createSVGPoint();

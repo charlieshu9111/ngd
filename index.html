@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<!--
+  NGD · Neural Graph Designer
+  Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+  SPDX-License-Identifier: GPL-3.0-or-later
+  允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
+-->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -630,7 +636,10 @@
 
 /* ==================== 01-core.js ==================== */
 /* ============================================================
- * NGD v2 · 01 核心：常量、文档、状态、工具函数
+ * NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
  * ============================================================ */
 const NS='http://www.w3.org/2000/svg';
 const $=id=>document.getElementById(id);
@@ -1294,7 +1303,10 @@ function redo(){
 
 /* ==================== 01b-view-act.js ==================== */
 /* ============================================================
- * NGD v2 · 01b 坐标换算与激活函数表达式编译
+ * NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
  * ============================================================ */
 // 用 SVG 原生矩阵做屏幕→画布换算，自动覆盖 viewBox 原点/缩放/居中留白
 const _pt=svg.createSVGPoint();
@@ -1368,7 +1380,10 @@ function tryEval(expr,x){
 
 /* ==================== 02-render.js ==================== */
 /* ============================================================
- * NGD v2 · 02 渲染、选择、属性面板
+ * NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
  * ============================================================ */
 function addNode(type,x,y,overrides={}){
   const d=DEFAULTS[type]||DEFAULTS.io;
@@ -2132,7 +2147,10 @@ function tidyAnnotations(){
 
 /* ==================== 03-files.js ==================== */
 /* ============================================================
- * NGD v2 · 03 工程文件、剪贴板、框选拾取、权重/偏置
+ * NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
  * ============================================================ */
 function updateProjectName(){$('projName').textContent=projectName||'未命名.ngd'}
 function downloadFile(filename,content,mime='application/json'){
@@ -2452,7 +2470,10 @@ function applyWeightEditor(reset){
 
 /* ==================== 04-dialogs.js ==================== */
 /* ============================================================
- * NGD v2 · 04 对话框：函数、打包、批量、输出分配、文本、帮助
+ * NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
  * ============================================================ */
 const DIALOGS={
   fn:`<div class="modal-mask" id="fnModal"><div class="modal mid"><div class="modal-title"><span id="fnModalTitle">新建神经函数</span><button class="x" data-close="fnModal">×</button></div>
@@ -3094,7 +3115,10 @@ document.querySelectorAll('[data-cmd="packageFn"]').forEach(b=>b.addEventListene
 
 /* ==================== 05-codegen.js ==================== */
 /* ============================================================
- * NGD v2 · 05 PyTorch 代码生成（三种导出模式 / 子网嵌套 / 分支 / 循环）
+ * NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
  * ============================================================ */
 let exportMode='A', lastGeneratedCode='';
 const CODE_MODE_NOTE={
@@ -3184,6 +3208,7 @@ function generateCode(mode='A'){
     const counts=`节点 ${nodes.length} · 连接 ${edges.length} · 分组 ${groups.length} · 画布注释 ${annotations.length} · 神经函数 ${fnLib.length}`;
     if(DOC){
       B.raw('"""');B.raw('NGD 架构文档（自动生成 · 模式 B）');B.raw('='.repeat(46));
+      B.raw('基于 NGD · Neural Graph Designer 生成（作者 charlieshu · https://gitee.com/charlieshu/ngd）· GPL-3.0-or-later');
       B.raw(`概览: ${counts}`);B.raw('');
       B.raw('一、节点清单');
       if(!nodes.length)B.raw('- （空画布）');
@@ -3227,6 +3252,7 @@ function generateCode(mode='A'){
       B.raw('"""');B.blank();
     }else if(A){
       B.raw('# NGD（Neural Graph Designer）生成的 PyTorch 网络（模式 A · 原型代码）');
+      B.raw('# 基于 NGD · Neural Graph Designer 生成（作者 charlieshu · https://gitee.com/charlieshu/ngd）· GPL-3.0-or-later');
       B.raw('# 包含节点标签、标签 tags 与备注 note；结构由画布节点与连接确定；自定义节点原样内联');
       B.raw(`# ${counts}`);B.blank();
     }
@@ -3721,7 +3747,10 @@ $('codeDownload').onclick=()=>{
 
 /* ==================== 06-validate-import.js ==================== */
 /* ============================================================
- * NGD v2 · 06 全局架构校验报告 + PyTorch 逆向解析
+ * NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
  * ============================================================ */
 const ISSUE_CAT={shape:'形状不匹配',isolated:'无输入 / 孤立节点',deadend:'未连接输出',param:'参数非法值',cycle:'循环依赖',ref:'引用缺失'};
 const CAT_ORDER={shape:0,isolated:1,deadend:2,param:3,cycle:4,ref:5};
@@ -4629,9 +4658,11 @@ $('ptParse').onclick=()=>{
 
 /* ==================== 07-bindings.js ==================== */
 /* ============================================================
- * NGD v2 · 07 视图 / 交互 / 事件绑定 / 初始化
+ * NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
  * ============================================================ */
-
 /* ============ 菜单 ============ */
 function closeMenus(){document.querySelectorAll('.menu-item.open').forEach(m=>m.classList.remove('open'))}
 document.querySelectorAll('.menu-item[data-menu]').forEach(mi=>{
@@ -5579,7 +5610,10 @@ window.__app={
 
 /* ==================== 08-subnet.js ==================== */
 /* ============================================================
- * NGD v2 · 08 子网络：把其它工程文件导入 / 导出为可嵌套的子网函数
+ * NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
  * ============================================================ */
 function openImportSubNetPicker(){const inp=$('fileImportFn');if(inp)inp.click()}
 

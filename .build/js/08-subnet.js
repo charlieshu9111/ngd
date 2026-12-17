@@ -1,5 +1,8 @@
 /* ============================================================
- * NGD v2 · 08 子网络：把其它工程文件导入 / 导出为可嵌套的子网函数
+ * NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
  * ============================================================ */
 function openImportSubNetPicker(){const inp=$('fileImportFn');if(inp)inp.click()}
 

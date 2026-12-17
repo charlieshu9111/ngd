@@ -1,5 +1,8 @@
 /* ============================================================
- * NGD v2 · 02 渲染、选择、属性面板
+ * NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
  * ============================================================ */
 function addNode(type,x,y,overrides={}){
   const d=DEFAULTS[type]||DEFAULTS.io;

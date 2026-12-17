@@ -1,5 +1,8 @@
 /* ============================================================
- * NGD v2 · 05 PyTorch 代码生成（三种导出模式 / 子网嵌套 / 分支 / 循环）
+ * NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
  * ============================================================ */
 let exportMode='A', lastGeneratedCode='';
 const CODE_MODE_NOTE={
@@ -89,6 +92,7 @@ function generateCode(mode='A'){
     const counts=`节点 ${nodes.length} · 连接 ${edges.length} · 分组 ${groups.length} · 画布注释 ${annotations.length} · 神经函数 ${fnLib.length}`;
     if(DOC){
       B.raw('"""');B.raw('NGD 架构文档（自动生成 · 模式 B）');B.raw('='.repeat(46));
+      B.raw('基于 NGD · Neural Graph Designer 生成（作者 charlieshu · https://gitee.com/charlieshu/ngd）· GPL-3.0-or-later');
       B.raw(`概览: ${counts}`);B.raw('');
       B.raw('一、节点清单');
       if(!nodes.length)B.raw('- （空画布）');
@@ -132,6 +136,7 @@ function generateCode(mode='A'){
       B.raw('"""');B.blank();
     }else if(A){
       B.raw('# NGD（Neural Graph Designer）生成的 PyTorch 网络（模式 A · 原型代码）');
+      B.raw('# 基于 NGD · Neural Graph Designer 生成（作者 charlieshu · https://gitee.com/charlieshu/ngd）· GPL-3.0-or-later');
       B.raw('# 包含节点标签、标签 tags 与备注 note；结构由画布节点与连接确定；自定义节点原样内联');
       B.raw(`# ${counts}`);B.blank();
     }

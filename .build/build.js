@@ -1,4 +1,9 @@
 #!/usr/bin/env node
+/* NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
+ */
 /* ============================================================
  * NGD（Neural Graph Designer）构建脚本
  *   node .build/build.js            生成两种形态（单文件 + 多文件工程）

@@ -1,7 +1,9 @@
 /* ============================================================
- * NGD v2 · 07 视图 / 交互 / 事件绑定 / 初始化
+ * NGD · Neural Graph Designer
+ * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
  * ============================================================ */
-
 /* ============ 菜单 ============ */
 function closeMenus(){document.querySelectorAll('.menu-item.open').forEach(m=>m.classList.remove('open'))}
 document.querySelectorAll('.menu-item[data-menu]').forEach(mi=>{
