@@ -233,6 +233,13 @@ function parseTags(s){return String(s||'').split(/[,，;；\s#]+/).map(v=>v.trim
 function ioRole(n){return n&&n.role==='out'?'out':'in'}
 function isInputNode(n){return n&&n.type==='io'&&ioRole(n)==='in'}
 function isOutputNode(n){return n&&n.type==='io'&&ioRole(n)==='out'}
+// 用户手填形状 → 规范化（统一用 × 分隔，保留 ? 与符号维度）
+function normShapeText(s){
+  const t=String(s??'').trim();
+  if(!t)return '';
+  const arr=parseShape(t);
+  return arr.length?arr.join('×'):t;
+}
 function parseShape(s){
   let t=String(s??'').trim();if(!t)return [];
   t=t.replace(/\s+/g,'');
@@ -295,11 +302,13 @@ function portOut(n){return portOutPos(n,0)}
 function portIn(n){return portInPos(n,0)}
 function nodeShapeOut(n,port=0){
   if(!n)return '';
+  if(n.shapeOut)return n.shapeOut;                      // 用户自定义输出形状优先
   if(n.type==='fn'){const d=fnDef(n.fnId);return d?.outputs?.[+port||0]?.shape||d?.outputs?.[0]?.shape||n.shape||''}
   return n.shape||'';
 }
 function nodeShapeIn(n,port=0){
   if(!n)return '';
+  if(n.shapeIn)return n.shapeIn;                       // 用户自定义输入形状优先
   if(n.type==='fn'){const d=fnDef(n.fnId);return d?.inputs?.[+port||0]?.shape||d?.inputs?.[0]?.shape||n.shape||''}
   if(n.type==='branch'&&(+port===0))return '';
   return n.shape||'';
@@ -426,6 +435,9 @@ function syncParams(n){
   const p=n.params||{};
   if(n.type==='io'){
     if(!n.desc)n.desc=ioRole(n)==='out'?'张量出口':'张量入口';
+    // 输入节点：shapeOut 覆盖其输出张量；输出节点：shapeIn 覆盖其接收张量
+    if(ioRole(n)==='in'&&n.shapeOut)n.shape=normShapeText(n.shapeOut);
+    else if(ioRole(n)==='out'&&n.shapeIn)n.shape=normShapeText(n.shapeIn);
     return;
   }
   if(n.type==='fn'){
@@ -435,6 +447,7 @@ function syncParams(n){
     if(fnKind(d)==='graph')n.desc=`子网 · ${d.nodes.length} 节点 · ${d.inputs.length}入/${d.outputs.length}出`;
     else n.desc=`${d.inputs.length}入 · ${d.hidden.length}隐藏 · ${d.outputs.length}出`;
     n.shape=d.outputs?.[0]?.shape||d.inputs?.[0]?.shape||n.shape||'1×1';
+    if(n.shapeOut)n.shape=normShapeText(n.shapeOut);
     return;
   }
   if(n.type==='fc'){
@@ -529,6 +542,8 @@ function syncParams(n){
       n.shape=p.outMode==='sequence'?`1×${p.stepMode==='auto'?'T':(+p.steps||4)}×${h}`:`1×${h}`;
     }
   }
+  // 用户自定义输出形状（所有节点类型通用），优先于自动推算
+  if(n.shapeOut)n.shape=normShapeText(n.shapeOut);
 }
 function topoOrder(scopeNodes,scopeEdges){
   const ns=scopeNodes||nodes, es=scopeEdges||edges;
@@ -600,6 +615,8 @@ function normalizeState(st){
     if(n.w==null)n.w=d.w;if(n.h==null)n.h=d.h;
     if(n.label==null)n.label=d.label;if(n.shape==null)n.shape=d.shape;if(n.act==null)n.act='Linear';
     if(n.note==null)n.note='';if(n.tags==null)n.tags='';
+    if(n.shapeIn==null)n.shapeIn='';if(n.shapeOut==null)n.shapeOut='';
+    n.shapeIn=normShapeText(n.shapeIn);n.shapeOut=normShapeText(n.shapeOut);
     n.lrW=n.lrW==null?DEFAULT_LR_W:+n.lrW;n.lrB=n.lrB==null?DEFAULT_LR_B:+n.lrB;
     if(n.weights==null)n.weights=null;
     if(d.params&&n.params==null)n.params=deepCopy(d.params);

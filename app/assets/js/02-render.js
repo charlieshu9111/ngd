@@ -20,7 +20,7 @@
 function addNode(type,x,y,overrides={}){
   const d=DEFAULTS[type]||DEFAULTS.io;
   const role=overrides.role||'in';
-  const base={id:uid('n'),type,x,y,w:d.w,h:d.h,label:d.label,desc:d.desc,shape:d.shape,act:d.act||'Linear',note:'',tags:'',lrW:DEFAULT_LR_W,lrB:DEFAULT_LR_B,weights:null};
+  const base={id:uid('n'),type,x,y,w:d.w,h:d.h,label:d.label,desc:d.desc,shape:d.shape,act:d.act||'Linear',note:'',tags:'',lrW:DEFAULT_LR_W,lrB:DEFAULT_LR_B,weights:null,shapeIn:'',shapeOut:''};
   if(type==='io'){
     base.role=role;
     base.label=role==='out'?'Output':'Input';
@@ -41,7 +41,7 @@ function addNode(type,x,y,overrides={}){
 function addFnInstance(defId,x,y,overrides={}){
   const d=fnDef(defId);if(!d)return null;
   const n=Object.assign({id:uid('n'),type:'fn',fnId:defId,x,y,w:158,h:68,label:d.name,
-    desc:'',shape:d.outputs?.[0]?.shape||d.inputs?.[0]?.shape||'1×1',act:'Linear',note:'',tags:'',lrW:DEFAULT_LR_W,lrB:DEFAULT_LR_B,weights:null},overrides);
+    desc:'',shape:d.outputs?.[0]?.shape||d.inputs?.[0]?.shape||'1×1',act:'Linear',note:'',tags:'',lrW:DEFAULT_LR_W,lrB:DEFAULT_LR_B,weights:null,shapeIn:'',shapeOut:''},overrides);
   syncParams(n);nodes.push(n);
   if(!overrides._silent)refresh();
   return n;
@@ -518,6 +518,17 @@ function showNodeAttr(n){
   setAttrHead(n.label||TYPE_NAME[n.type]||'节点',isIO?(ioRole(n)==='out'?'输出节点 Output':'输入节点 Input'):(TYPE_NAME[n.type]||n.type),`<rect x="3" y="3" width="14" height="14" fill="${c}" stroke="#1a1a1a"/>`);
   let rows=`<div class="row"><label>名称</label><div class="ctrl"><input class="inp" id="aLabel" value="${escAttr(n.label)}"></div></div>`;
   rows+=paramFieldsHTML(n);
+  if(n.type==='io'){
+    rows+=`<div class="pf-help">输入 / 输出节点的形状由上面的「张量形状」直接指定（输入节点即为它的输出张量，输出节点即为它接收的张量）。</div>`;
+  }else{
+    rows+=`<div class="pf-title">自定义形状 · Shape Override</div>
+      <div class="pf-grid">
+        <div class="pf-field"><label>输入形状</label><input class="inp" id="pf_shapeIn" type="text" placeholder="留空=自动，如 1×64×32×32"></div>
+        <div class="pf-field"><label>输出形状</label><input class="inp" id="pf_shapeOut" type="text" placeholder="留空=自动，如 B×T×128"></div>
+      </div>
+      <div class="pf-help">留空表示按参数自动推算；填写后以你的声明为准，下游节点按此做形状校验与代码生成。可用 ? 或符号维度（B / T / C），用 × 分隔任意多维。</div>
+      <button class="btn-edit" id="pf_shapeClear">清除自定义（恢复自动推算）</button>`;
+  }
   const actNames=[...Object.keys(PRESET_ACT),...Object.keys(actLib)];
   const curAct=n.act||'Linear';
   rows+=`<div class="pf-title">激活函数 · Activation</div>
@@ -553,6 +564,19 @@ function showNodeAttr(n){
   tagsEl.addEventListener('input',()=>{n.tags=tagsEl.value;render()});tagsEl.addEventListener('change',()=>commit('修改标签'));
   ['lrW','lrB'].forEach(k=>{const el=$('pf_'+k);el.addEventListener('input',()=>{n[k]=el.value===''?0:parseFloat(el.value)});el.addEventListener('change',()=>{n[k]=el.value===''?0:parseFloat(el.value);commit('修改学习率')})});
   $('btnEditWeights').onclick=()=>{if(learn)openWeightEditor(n);else toast('该节点没有可训练的权重 / 偏置')};
+  // 自定义输入 / 输出形状
+  const sIn=$('pf_shapeIn'),sOut=$('pf_shapeOut');
+  if(sIn){
+    sIn.value=n.shapeIn||'';
+    sIn.addEventListener('input',()=>{n.shapeIn=normShapeText(sIn.value);syncParams(n);recomputeShapes();render()});
+    sIn.addEventListener('change',()=>{n.shapeIn=normShapeText(sIn.value);syncParams(n);recomputeShapes();render();commit('自定义输入形状');status(n.shapeIn?`输入形状已声明为：${n.shapeIn}`:'输入形状恢复自动推算')});
+  }
+  if(sOut){
+    sOut.value=n.shapeOut||'';
+    sOut.addEventListener('input',()=>{n.shapeOut=normShapeText(sOut.value);syncParams(n);recomputeShapes();render()});
+    sOut.addEventListener('change',()=>{n.shapeOut=normShapeText(sOut.value);syncParams(n);recomputeShapes();render();commit('自定义输出形状');status(n.shapeOut?`输出形状已声明为：${n.shapeOut}`:'输出形状恢复自动推算')});
+  }
+  if($('pf_shapeClear'))$('pf_shapeClear').onclick=()=>{n.shapeIn='';n.shapeOut='';syncParams(n);recomputeShapes();render();commit('清除自定义形状');showAttr();toast('已恢复按参数自动推算形状')};
   $('delSel').onclick=()=>deleteSelected();
   bindChannel(n);
 }

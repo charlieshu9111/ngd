@@ -883,6 +883,13 @@ function parseTags(s){return String(s||'').split(/[,，;；\s#]+/).map(v=>v.trim
 function ioRole(n){return n&&n.role==='out'?'out':'in'}
 function isInputNode(n){return n&&n.type==='io'&&ioRole(n)==='in'}
 function isOutputNode(n){return n&&n.type==='io'&&ioRole(n)==='out'}
+// 用户手填形状 → 规范化（统一用 × 分隔，保留 ? 与符号维度）
+function normShapeText(s){
+  const t=String(s??'').trim();
+  if(!t)return '';
+  const arr=parseShape(t);
+  return arr.length?arr.join('×'):t;
+}
 function parseShape(s){
   let t=String(s??'').trim();if(!t)return [];
   t=t.replace(/\s+/g,'');
@@ -945,11 +952,13 @@ function portOut(n){return portOutPos(n,0)}
 function portIn(n){return portInPos(n,0)}
 function nodeShapeOut(n,port=0){
   if(!n)return '';
+  if(n.shapeOut)return n.shapeOut;                      // 用户自定义输出形状优先
   if(n.type==='fn'){const d=fnDef(n.fnId);return d?.outputs?.[+port||0]?.shape||d?.outputs?.[0]?.shape||n.shape||''}
   return n.shape||'';
 }
 function nodeShapeIn(n,port=0){
   if(!n)return '';
+  if(n.shapeIn)return n.shapeIn;                       // 用户自定义输入形状优先
   if(n.type==='fn'){const d=fnDef(n.fnId);return d?.inputs?.[+port||0]?.shape||d?.inputs?.[0]?.shape||n.shape||''}
   if(n.type==='branch'&&(+port===0))return '';
   return n.shape||'';
@@ -1076,6 +1085,9 @@ function syncParams(n){
   const p=n.params||{};
   if(n.type==='io'){
     if(!n.desc)n.desc=ioRole(n)==='out'?'张量出口':'张量入口';
+    // 输入节点：shapeOut 覆盖其输出张量；输出节点：shapeIn 覆盖其接收张量
+    if(ioRole(n)==='in'&&n.shapeOut)n.shape=normShapeText(n.shapeOut);
+    else if(ioRole(n)==='out'&&n.shapeIn)n.shape=normShapeText(n.shapeIn);
     return;
   }
   if(n.type==='fn'){
@@ -1085,6 +1097,7 @@ function syncParams(n){
     if(fnKind(d)==='graph')n.desc=`子网 · ${d.nodes.length} 节点 · ${d.inputs.length}入/${d.outputs.length}出`;
     else n.desc=`${d.inputs.length}入 · ${d.hidden.length}隐藏 · ${d.outputs.length}出`;
     n.shape=d.outputs?.[0]?.shape||d.inputs?.[0]?.shape||n.shape||'1×1';
+    if(n.shapeOut)n.shape=normShapeText(n.shapeOut);
     return;
   }
   if(n.type==='fc'){
@@ -1179,6 +1192,8 @@ function syncParams(n){
       n.shape=p.outMode==='sequence'?`1×${p.stepMode==='auto'?'T':(+p.steps||4)}×${h}`:`1×${h}`;
     }
   }
+  // 用户自定义输出形状（所有节点类型通用），优先于自动推算
+  if(n.shapeOut)n.shape=normShapeText(n.shapeOut);
 }
 function topoOrder(scopeNodes,scopeEdges){
   const ns=scopeNodes||nodes, es=scopeEdges||edges;
@@ -1250,6 +1265,8 @@ function normalizeState(st){
     if(n.w==null)n.w=d.w;if(n.h==null)n.h=d.h;
     if(n.label==null)n.label=d.label;if(n.shape==null)n.shape=d.shape;if(n.act==null)n.act='Linear';
     if(n.note==null)n.note='';if(n.tags==null)n.tags='';
+    if(n.shapeIn==null)n.shapeIn='';if(n.shapeOut==null)n.shapeOut='';
+    n.shapeIn=normShapeText(n.shapeIn);n.shapeOut=normShapeText(n.shapeOut);
     n.lrW=n.lrW==null?DEFAULT_LR_W:+n.lrW;n.lrB=n.lrB==null?DEFAULT_LR_B:+n.lrB;
     if(n.weights==null)n.weights=null;
     if(d.params&&n.params==null)n.params=deepCopy(d.params);
@@ -1440,7 +1457,7 @@ function tryEval(expr,x){
 function addNode(type,x,y,overrides={}){
   const d=DEFAULTS[type]||DEFAULTS.io;
   const role=overrides.role||'in';
-  const base={id:uid('n'),type,x,y,w:d.w,h:d.h,label:d.label,desc:d.desc,shape:d.shape,act:d.act||'Linear',note:'',tags:'',lrW:DEFAULT_LR_W,lrB:DEFAULT_LR_B,weights:null};
+  const base={id:uid('n'),type,x,y,w:d.w,h:d.h,label:d.label,desc:d.desc,shape:d.shape,act:d.act||'Linear',note:'',tags:'',lrW:DEFAULT_LR_W,lrB:DEFAULT_LR_B,weights:null,shapeIn:'',shapeOut:''};
   if(type==='io'){
     base.role=role;
     base.label=role==='out'?'Output':'Input';
@@ -1461,7 +1478,7 @@ function addNode(type,x,y,overrides={}){
 function addFnInstance(defId,x,y,overrides={}){
   const d=fnDef(defId);if(!d)return null;
   const n=Object.assign({id:uid('n'),type:'fn',fnId:defId,x,y,w:158,h:68,label:d.name,
-    desc:'',shape:d.outputs?.[0]?.shape||d.inputs?.[0]?.shape||'1×1',act:'Linear',note:'',tags:'',lrW:DEFAULT_LR_W,lrB:DEFAULT_LR_B,weights:null},overrides);
+    desc:'',shape:d.outputs?.[0]?.shape||d.inputs?.[0]?.shape||'1×1',act:'Linear',note:'',tags:'',lrW:DEFAULT_LR_W,lrB:DEFAULT_LR_B,weights:null,shapeIn:'',shapeOut:''},overrides);
   syncParams(n);nodes.push(n);
   if(!overrides._silent)refresh();
   return n;
@@ -1938,6 +1955,17 @@ function showNodeAttr(n){
   setAttrHead(n.label||TYPE_NAME[n.type]||'节点',isIO?(ioRole(n)==='out'?'输出节点 Output':'输入节点 Input'):(TYPE_NAME[n.type]||n.type),`<rect x="3" y="3" width="14" height="14" fill="${c}" stroke="#1a1a1a"/>`);
   let rows=`<div class="row"><label>名称</label><div class="ctrl"><input class="inp" id="aLabel" value="${escAttr(n.label)}"></div></div>`;
   rows+=paramFieldsHTML(n);
+  if(n.type==='io'){
+    rows+=`<div class="pf-help">输入 / 输出节点的形状由上面的「张量形状」直接指定（输入节点即为它的输出张量，输出节点即为它接收的张量）。</div>`;
+  }else{
+    rows+=`<div class="pf-title">自定义形状 · Shape Override</div>
+      <div class="pf-grid">
+        <div class="pf-field"><label>输入形状</label><input class="inp" id="pf_shapeIn" type="text" placeholder="留空=自动，如 1×64×32×32"></div>
+        <div class="pf-field"><label>输出形状</label><input class="inp" id="pf_shapeOut" type="text" placeholder="留空=自动，如 B×T×128"></div>
+      </div>
+      <div class="pf-help">留空表示按参数自动推算；填写后以你的声明为准，下游节点按此做形状校验与代码生成。可用 ? 或符号维度（B / T / C），用 × 分隔任意多维。</div>
+      <button class="btn-edit" id="pf_shapeClear">清除自定义（恢复自动推算）</button>`;
+  }
   const actNames=[...Object.keys(PRESET_ACT),...Object.keys(actLib)];
   const curAct=n.act||'Linear';
   rows+=`<div class="pf-title">激活函数 · Activation</div>
@@ -1973,6 +2001,19 @@ function showNodeAttr(n){
   tagsEl.addEventListener('input',()=>{n.tags=tagsEl.value;render()});tagsEl.addEventListener('change',()=>commit('修改标签'));
   ['lrW','lrB'].forEach(k=>{const el=$('pf_'+k);el.addEventListener('input',()=>{n[k]=el.value===''?0:parseFloat(el.value)});el.addEventListener('change',()=>{n[k]=el.value===''?0:parseFloat(el.value);commit('修改学习率')})});
   $('btnEditWeights').onclick=()=>{if(learn)openWeightEditor(n);else toast('该节点没有可训练的权重 / 偏置')};
+  // 自定义输入 / 输出形状
+  const sIn=$('pf_shapeIn'),sOut=$('pf_shapeOut');
+  if(sIn){
+    sIn.value=n.shapeIn||'';
+    sIn.addEventListener('input',()=>{n.shapeIn=normShapeText(sIn.value);syncParams(n);recomputeShapes();render()});
+    sIn.addEventListener('change',()=>{n.shapeIn=normShapeText(sIn.value);syncParams(n);recomputeShapes();render();commit('自定义输入形状');status(n.shapeIn?`输入形状已声明为：${n.shapeIn}`:'输入形状恢复自动推算')});
+  }
+  if(sOut){
+    sOut.value=n.shapeOut||'';
+    sOut.addEventListener('input',()=>{n.shapeOut=normShapeText(sOut.value);syncParams(n);recomputeShapes();render()});
+    sOut.addEventListener('change',()=>{n.shapeOut=normShapeText(sOut.value);syncParams(n);recomputeShapes();render();commit('自定义输出形状');status(n.shapeOut?`输出形状已声明为：${n.shapeOut}`:'输出形状恢复自动推算')});
+  }
+  if($('pf_shapeClear'))$('pf_shapeClear').onclick=()=>{n.shapeIn='';n.shapeOut='';syncParams(n);recomputeShapes();render();commit('清除自定义形状');showAttr();toast('已恢复按参数自动推算形状')};
   $('delSel').onclick=()=>deleteSelected();
   bindChannel(n);
 }
@@ -3629,7 +3670,7 @@ function generateCode(mode='A'){
       }else if(n.type==='reshape'){
         const p=n.params||{};let base=first;
         if(p.op==='Flatten')expr=`${base}.flatten(start_dim=${+p.start_dim||1})`;
-        else if(p.op==='Reshape')expr=`${base}.reshape(${String(p.shape||'-1').split(',').map(s=>s.trim()).filter(Boolean).join(', ')})`;
+        else if(p.op==='Reshape'){const tgt=n.shapeOut||p.shape;expr=`${base}.reshape(${String(tgt||'-1').split(',').map(s=>s.trim()).filter(Boolean).join(', ')})`}
         else if(p.op==='Permute')expr=`${base}.permute(${String(p.dims||'0,1,2').split(',').map(s=>+s||0).join(', ')}).contiguous()`;
         else if(p.op==='Squeeze')expr=`${base}.squeeze(${+p.dim||0})`;
         else if(p.op==='Unsqueeze')expr=`${base}.unsqueeze(${+p.dim||0})`;
@@ -3882,6 +3923,14 @@ function validateNodeParams(n){
   const allowMinus=(T==='reshape');
   const sd=shapeDimsValid(parseShape(n.shape),{allowMinusOne:allowMinus});
   if(!sd.ok)errs.push(`输出形状“${n.shape??''}”非法：${sd.reason}`);
+  if(n.shapeIn){
+    const si=shapeDimsValid(parseShape(n.shapeIn),{allowMinusOne:allowMinus});
+    if(!si.ok)errs.push(`自定义输入形状“${n.shapeIn}”非法：${si.reason}`);
+  }
+  if(n.shapeOut){
+    const so=shapeDimsValid(parseShape(n.shapeOut),{allowMinusOne:allowMinus});
+    if(!so.ok)errs.push(`自定义输出形状“${n.shapeOut}”非法：${so.reason}`);
+  }
   if(!isNum(n.lrW)||+n.lrW<0)errs.push(`权重学习率 lr_w 非法：${n.lrW}（必须是非负有限数字，0 表示冻结）`);
   if(!isNum(n.lrB)||+n.lrB<0)errs.push(`偏置学习率 lr_b 非法：${n.lrB}（必须是非负有限数字，0 表示冻结）`);
   switch(T){

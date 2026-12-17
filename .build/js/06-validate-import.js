@@ -43,6 +43,14 @@ function validateNodeParams(n){
   const allowMinus=(T==='reshape');
   const sd=shapeDimsValid(parseShape(n.shape),{allowMinusOne:allowMinus});
   if(!sd.ok)errs.push(`输出形状“${n.shape??''}”非法：${sd.reason}`);
+  if(n.shapeIn){
+    const si=shapeDimsValid(parseShape(n.shapeIn),{allowMinusOne:allowMinus});
+    if(!si.ok)errs.push(`自定义输入形状“${n.shapeIn}”非法：${si.reason}`);
+  }
+  if(n.shapeOut){
+    const so=shapeDimsValid(parseShape(n.shapeOut),{allowMinusOne:allowMinus});
+    if(!so.ok)errs.push(`自定义输出形状“${n.shapeOut}”非法：${so.reason}`);
+  }
   if(!isNum(n.lrW)||+n.lrW<0)errs.push(`权重学习率 lr_w 非法：${n.lrW}（必须是非负有限数字，0 表示冻结）`);
   if(!isNum(n.lrB)||+n.lrB<0)errs.push(`偏置学习率 lr_b 非法：${n.lrB}（必须是非负有限数字，0 表示冻结）`);
   switch(T){

@@ -435,7 +435,7 @@ function generateCode(mode='A'){
       }else if(n.type==='reshape'){
         const p=n.params||{};let base=first;
         if(p.op==='Flatten')expr=`${base}.flatten(start_dim=${+p.start_dim||1})`;
-        else if(p.op==='Reshape')expr=`${base}.reshape(${String(p.shape||'-1').split(',').map(s=>s.trim()).filter(Boolean).join(', ')})`;
+        else if(p.op==='Reshape'){const tgt=n.shapeOut||p.shape;expr=`${base}.reshape(${String(tgt||'-1').split(',').map(s=>s.trim()).filter(Boolean).join(', ')})`}
         else if(p.op==='Permute')expr=`${base}.permute(${String(p.dims||'0,1,2').split(',').map(s=>+s||0).join(', ')}).contiguous()`;
         else if(p.op==='Squeeze')expr=`${base}.squeeze(${+p.dim||0})`;
         else if(p.op==='Unsqueeze')expr=`${base}.unsqueeze(${+p.dim||0})`;
