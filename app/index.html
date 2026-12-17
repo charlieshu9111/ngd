@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>NGD · Neural Graph Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<div class="menubar">
+  <div class="menu-logo">
+    <svg viewBox="0 0 20 20"><path d="M2 10h4M14 10h4" stroke="#f5a623" stroke-width="1.6"/><circle cx="10" cy="10" r="3.2" fill="#7ed321"/><circle cx="3" cy="10" r="1.6" fill="#4fa8d8"/><circle cx="17" cy="10" r="1.6" fill="#57b57f"/></svg>
+    <b>NGD</b>
+  </div>
+  <div class="menu-item" data-menu="file">文件
+    <div class="menu-drop">
+      <button data-cmd="newProject">新建工程<span>Ctrl+N</span></button>
+      <button data-cmd="openProject">打开工程 (.ngd)<span>Ctrl+O</span></button>
+      <button data-cmd="saveProject">保存工程 (.ngd)<span>Ctrl+S</span></button>
+      <button data-cmd="saveProjectAs">另存为…<span></span></button>
+      <div class="sep"></div>
+      <button data-cmd="importSubNet">导入子网络 (.ngd → 神经函数)<span></span></button>
+      <button data-cmd="exportSubNet">把选中子图导出为子网络 (.ngd)<span></span></button>
+      <div class="sep"></div>
+      <button data-cmd="importPyTorch">导入 PyTorch 代码（逆向）<span></span></button>
+      <button data-cmd="exportCode">导出 PyTorch 代码<span>Ctrl+E</span></button>
+      <div class="sep"></div>
+      <button data-cmd="exportWeights">导出权重 / 偏置 (.ngdw)<span></span></button>
+      <button data-cmd="importWeights">导入权重 / 偏置 (.ngdw)<span></span></button>
+      <button data-cmd="exportData">导出场景数据 JSON<span></span></button>
+    </div>
+  </div>
+  <div class="menu-item" data-menu="edit">编辑
+    <div class="menu-drop">
+      <button data-cmd="undo">撤销<span>Ctrl+Z</span></button>
+      <button data-cmd="redo">重做<span>Ctrl+Y</span></button>
+      <div class="sep"></div>
+      <button data-cmd="cut">剪切<span>Ctrl+X</span></button>
+      <button data-cmd="copy">复制<span>Ctrl+C</span></button>
+      <button data-cmd="paste">粘贴<span>Ctrl+V</span></button>
+      <button data-cmd="delete">删除所选<span>Delete</span></button>
+      <div class="sep"></div>
+      <button data-cmd="selectAll">全选节点<span>Ctrl+A</span></button>
+      <button data-cmd="deselect">取消选择<span>Esc</span></button>
+      <div class="sep"></div>
+      <button data-cmd="group">创建分组<span></span></button>
+      <button data-cmd="addAnnotation">添加注释文本框<span></span></button>
+    </div>
+  </div>
+  <div class="menu-item" data-menu="create">创建
+    <div class="menu-drop">
+      <button data-cmd="newLayerFn">新建神经函数（图层）<span></span></button>
+      <button data-cmd="packageFn">打包所选为神经函数<span></span></button>
+      <div class="sep"></div>
+      <button data-cmd="group">创建分组<span></span></button>
+      <button data-cmd="addAnnotation">添加注释文本框<span></span></button>
+      <div class="sep"></div>
+      <button data-cmd="autoLayout">自动整理排布<span></span></button>
+      <button data-cmd="validate">全局架构校验<span></span></button>
+    </div>
+  </div>
+  <div class="menu-item" data-menu="view">视图
+    <div class="menu-drop">
+      <button data-cmd="frameAll">框显全部<span>F</span></button>
+      <button data-cmd="zoom100">实际大小 100%<span>Ctrl+0</span></button>
+      <button data-cmd="zoomIn">放大<span>Ctrl++</span></button>
+      <button data-cmd="zoomOut">缩小<span>Ctrl+-</span></button>
+      <button data-cmd="toggleGrid">显示 / 隐藏网格<span></span></button>
+      <button data-cmd="toggleWheelMode">滚轮行为：自动（触控板平移 / 滚轮缩放）<span></span></button>
+      <div class="sep"></div>
+      <button data-cmd="validate">架构校验报告<span></span></button>
+      <button data-cmd="toggleReport">显示 / 隐藏报告侧栏<span></span></button>
+    </div>
+  </div>
+  <div class="menu-item" data-menu="help">帮助
+    <div class="menu-drop">
+      <button data-cmd="openDoc">节点手册与构造表达力<span></span></button>
+      <button data-cmd="shortcuts">快捷键一览<span></span></button>
+    </div>
+  </div>
+  <div class="menu-right"><span id="projName">未命名.ngd</span><span>Neural Graph Designer</span><span>v2.2</span></div>
+</div>
+
+<div class="shelf" id="shelf">
+  <span class="shelf-label">工具</span>
+  <div class="shelf-group">
+    <div class="shelf-btn hot" id="toolSelect" data-tool="select" style="--c:var(--select)" title="选择：点选，Ctrl/Shift 多选，空白处拖拽框选节点与边"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-6 1.5L10 20z"/></svg>选择</div>
+    <div class="shelf-btn" id="toolPan" data-tool="pan" style="--c:var(--orange)" title="平移：拖拽空白处移动画布（或按住空格）"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg>平移</div>
+    <div class="shelf-btn" id="toolLink" data-tool="link" style="--c:var(--fn)" title="连线：从输出端口拖到目标输入端口"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h9"/></svg>连线</div>
+  </div>
+  <span class="shelf-label">基础节点</span>
+  <div class="shelf-group" id="shelfBasic"></div>
+  <span class="shelf-label">高级</span>
+  <div class="shelf-group">
+    <div class="shelf-btn" data-add="neuron" style="--c:var(--neuron)" title="单神经元"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 9V4M12 15v5M9 12H4M15 12h5M9.8 9.8L6.5 6.5M14.2 14.2l3.3 3.3M14.2 9.8l3.3-3.3M9.8 14.2l-3.3 3.3"/></svg>神经元</div>
+    <div class="shelf-btn" id="btnAddBranch" data-add="branch" style="--c:var(--branch)" title="条件分支：cond ? a : b，导出 torch.where / if-else"><svg viewBox="0 0 24 24"><path d="M4 12h5M9 12l6-6h5M9 12l6 6h5"/><circle cx="9" cy="12" r="1.5"/></svg>条件分支</div>
+    <div class="shelf-btn" id="btnAddLoop" data-add="loop" style="--c:var(--loop)" title="循环模块：真正的时间步循环，导出 for 循环"><svg viewBox="0 0 24 24"><path d="M5 8h11a3 3 0 0 1 0 6H8M8 11l-3 3 3 3"/><rect x="15" y="15" width="5" height="4"/></svg>循环</div>
+    <div class="shelf-btn" id="btnNewFnShelf" data-cmd="newLayerFn" style="--c:var(--fn)" title="新建神经函数（图层表格定义）"><svg viewBox="0 0 24 24"><path d="M4 5h6M4 12h6M4 19h6M13 6l3-2 3 2-3 2zM16 4v7M13 17h7M16.5 14v6"/></svg>神经函数</div>
+    <div class="shelf-btn" id="btnPackageFn" data-cmd="packageFn" style="--c:var(--fn)" title="把当前选中的节点构造打包成一个可复用的神经函数节点"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4zM4 7v10l8 4 8-4V7M12 11v10"/><path d="M8 5l8 4"/></svg>打包函数</div>
+  </div>
+  <span class="shelf-label">结构</span>
+  <div class="shelf-group">
+    <div class="shelf-btn" id="btnGroup" data-cmd="group" style="--c:var(--res)" title="把选中节点放入分组容器；拖动标题栏整体移动"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="1"/><path d="M3 9h18M8 5V3M16 5V3"/></svg>分组</div>
+    <div class="shelf-btn" id="btnAddAnnotation" data-cmd="addAnnotation" style="--c:var(--code)" title="添加注释文本框"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4zM8 9h8M8 13h5"/></svg>注释</div>
+  </div>
+  <span class="shelf-label">批量 / 布局</span>
+  <div class="shelf-group">
+    <div class="shelf-btn" id="btnBatchConnect" data-cmd="batchConnect" style="--c:var(--orange)" title="批量全连接：框选或勾选两组节点，两两相连"><svg viewBox="0 0 24 24"><path d="M4 6h5M4 12h5M4 18h5M11 5l6 7M11 12h6M11 19l6-7"/><circle cx="20" cy="5" r="1.5"/><circle cx="20" cy="12" r="1.5"/><circle cx="20" cy="19" r="1.5"/></svg>全连接</div>
+    <div class="shelf-btn" id="btnFanout" data-cmd="fanout" style="--c:var(--res)" title="输出分配：按比例拆分或广播给多个节点，可框选目标"><svg viewBox="0 0 24 24"><circle cx="4" cy="12" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="20" cy="18" r="2"/><path d="M6 12h6M12 6v12M12 6h6M12 12h6M12 18h6"/></svg>输出分配</div>
+    <div class="shelf-btn" id="btnAutoLayout" data-cmd="autoLayout" style="--c:var(--conv)" title="一键整理排布：拓扑分层自动对齐"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="6" height="5"/><rect x="2" y="15" width="6" height="5"/><rect x="16" y="9.5" width="6" height="5"/><path d="M8 6.5h4v7h4M8 17.5h4v-4"/></svg>整理排布</div>
+  </div>
+  <span class="shelf-label">激活 / 导出</span>
+  <div class="shelf-group">
+    <div class="shelf-btn" id="btnActLib" data-cmd="actLib" style="--c:var(--fn)" title="激活函数库：管理预设与手写函数"><svg viewBox="0 0 24 24"><path d="M3 17c4-10 6 6 9-3s5 4 9-4"/></svg>激活库</div>
+    <div class="shelf-btn" id="btnExportCode" data-cmd="exportCode" style="--c:var(--conv)" title="导出 PyTorch 程序代码（三种模式）"><svg viewBox="0 0 24 24"><path d="M8 4L3 12l5 8M16 4l5 8-5 8M13 3l-2 18"/></svg>导出代码</div>
+  </div>
+  <span class="shelf-label">工程 / 校验</span>
+  <div class="shelf-group">
+    <div class="shelf-btn" id="btnImportTorch" data-cmd="importPyTorch" style="--c:var(--fc)" title="导入简单 PyTorch 代码，逆向生成画布节点图"><svg viewBox="0 0 24 24"><path d="M12 3v11M8 10l4 4 4-4M5 19h14"/></svg>导入PyTorch</div>
+    <div class="shelf-btn" id="btnImportSubNet" data-cmd="importSubNet" style="--c:var(--fn)" title="把其它 .ngd 工程文件导入为一个可嵌套的子网络函数"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4zM4 7v10l8 4 8-4V7M12 11v10"/><path d="M9 14h6"/></svg>导入子网</div>
+    <div class="shelf-btn" id="btnValidateShelf" data-cmd="validate" style="--c:var(--select)" title="全局架构校验：形状、孤立节点、未连接输出、非法参数"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8 12l3 3 5-6"/></svg>校验报告</div>
+    <div class="shelf-btn" id="btnExportWeights" data-cmd="exportWeights" style="--c:var(--code)" title="导出权重 / 偏置参数文件 (.ngdw)"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 15v4h14v-4"/></svg>权重导出</div>
+    <div class="shelf-btn" id="btnImportWeights" data-cmd="importWeights" style="--c:var(--embed)" title="导入权重 / 偏置参数文件 (.ngdw)"><svg viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg>权重导入</div>
+  </div>
+</div>
+
+<div class="work">
+  <aside class="side side-left">
+    <div class="panel-block">
+      <div class="block-head"><span class="arrow">▾</span>神经函数库<span class="spacer"></span><button class="mini-btn" id="btnNewFn" title="新建函数">+</button></div>
+      <div class="block-body" id="fnList"></div>
+      <div class="inst-hint">点击函数创建实例；双击查看/编辑定义。子网可引用其他函数，禁止循环依赖。</div>
+    </div>
+    <div class="panel-block" style="flex:1">
+      <div class="block-head"><span class="arrow">▾</span>场景大纲 · Outliner<span class="spacer"></span><span style="color:var(--text3);font-family:var(--mono);font-size:9px" id="outCount">0</span></div>
+      <div class="block-body" id="outliner"></div>
+    </div>
+    <div class="panel-block">
+      <div class="block-head"><span class="arrow">▾</span>选择集<span class="spacer"></span><span id="selCount" style="color:var(--orange2);font-family:var(--mono);font-size:9px">0</span></div>
+      <div class="block-body" id="selList" style="padding:6px 10px;color:var(--text3);font-size:10.5px;line-height:1.6">Ctrl/Shift 点击可多选；空白处拖拽框选（可在上方过滤节点/边）。</div>
+    </div>
+  </aside>
+
+  <main class="viewport">
+    <div class="view-tools">
+      <div class="view-btn on" id="btnSelectMode" title="选择工具">▣ 选择</div>
+      <div class="view-btn" id="btnPanMode" title="平移工具">✥ 平移</div>
+      <div class="view-sep"></div>
+      <div class="view-btn" id="btnUndo" title="撤销 (Ctrl+Z)">↶ 撤销</div>
+      <div class="view-btn" id="btnRedo" title="重做 (Ctrl+Y)">↷ 重做</div>
+      <div class="view-sep"></div>
+      <div class="view-btn" id="btnFrameAll" title="框显全部 (F)">⛶ 框显全部</div>
+      <div class="view-btn" id="btnZoom100" title="重置为 100% (Ctrl+0)">1:1</div>
+      <div class="view-btn on" id="btnGrid" title="显示/隐藏网格">▦ 网格</div>
+      <div class="view-sep"></div>
+      <label class="chk-inline" title="框选时是否包含节点"><input type="checkbox" id="chkMarqueeNodes" checked><span>框选节点</span></label>
+      <label class="chk-inline" title="框选时是否包含边"><input type="checkbox" id="chkMarqueeEdges" checked><span>框选边</span></label>
+      <div class="view-sep"></div>
+      <div class="view-btn" id="btnValidate" title="全局架构校验报告">✓ 校验 <span id="reportBadge" class="badge" style="display:none">0</span></div>
+      <div class="view-btn" id="btnDoc" title="节点手册">? 手册</div>
+      <div class="view-btn" id="btnExport" title="导出场景数据 JSON">{ } 数据</div>
+      <div class="view-label" id="viewInfo">0 节点</div>
+    </div>
+    <div class="canvas-wrap" id="canvasWrap">
+      <svg class="canvas" id="canvas" viewBox="0 0 1400 820" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#565656" stroke-width="0.5" opacity="0.35"/></pattern>
+          <pattern id="gridMajor" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="url(#grid)"/><path d="M120 0H0V120" fill="none" stroke="#6f6f6f" stroke-width="0.8" opacity="0.4"/></pattern>
+          <marker id="arrow" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L10,5.5 L0,10.5 Z" fill="#a8a8a8"/></marker>
+          <marker id="arrow-amber" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L10,5.5 L0,10.5 Z" fill="#d8a83c"/></marker>
+          <marker id="arrow-purple" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L10,5.5 L0,10.5 Z" fill="#a988d4"/></marker>
+          <marker id="arrow-red" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0.5 L10,5.5 L0,10.5 Z" fill="#e2574c"/></marker>
+        </defs>
+        <rect id="gridRect" x="-1000000" y="-1000000" width="2000000" height="2000000" fill="url(#gridMajor)"/>
+        <g id="groupsG"></g>
+        <g id="annG"></g>
+        <g id="edges"></g>
+        <g id="nodes"></g>
+        <g id="overlayG"></g>
+      </svg>
+      <div class="pick-banner" id="pickBanner"><span id="pickText">在画布上拖拽框选节点</span><button id="pickDone">返回对话框</button></div>
+      <div class="zoom-ctrl" id="zoomCtrl" title="缩放画布：滚轮 / 双指捏合 / Ctrl+±">
+        <button id="zoomOut" title="缩小">−</button>
+        <button id="zoomPct" title="点击重置为 100%">100%</button>
+        <button id="zoomIn" title="放大">+</button>
+        <button id="zoomFit" title="框显全部 (F)">⛶</button>
+      </div>
+      <svg class="axis-gizmo" viewBox="-4 -4 68 68">
+        <circle cx="30" cy="30" r="23" fill="#333" stroke="#666" stroke-width="1"/>
+        <line x1="30" y1="30" x2="52" y2="30" stroke="#e2574c" stroke-width="2"/><text x="55" y="33" fill="#e2574c" font-size="9" font-family="monospace">X</text>
+        <line x1="30" y1="30" x2="30" y2="8" stroke="#7ed321" stroke-width="2"/><text x="27" y="6" fill="#7ed321" font-size="9" font-family="monospace">Y</text>
+        <circle cx="30" cy="30" r="3" fill="#ddd"/>
+      </svg>
+    </div>
+  </main>
+
+  <aside class="side side-right">
+    <div class="attr-head" id="attrHead">
+      <div class="attr-icon"><svg id="attrGlyph" viewBox="0 0 20 20"></svg></div>
+      <div style="min-width:0"><div class="attr-title" id="attrTitle">未选中对象</div><div class="attr-type" id="attrType">Attribute Editor</div></div>
+    </div>
+    <div class="panel-block" id="attrPanel">
+      <div class="attr-empty">在视口或大纲中选择对象以编辑属性。<br><br>选择工具下：单击选中、Ctrl/Shift 多选、空白处拖拽框选（可同时框选节点与边）；平移工具下拖拽空白可移动画布。</div>
+    </div>
+    <div class="panel-block" id="alignBlock">
+      <div class="block-head"><span class="arrow">▾</span>对齐与分布 · Align<span class="spacer"></span><span id="alignCount" style="color:var(--text3);font-family:var(--mono);font-size:9px">0 节点</span></div>
+      <div class="align-grid">
+        <button class="align-btn" data-align="left" disabled>左对齐</button>
+        <button class="align-btn" data-align="centerX" disabled>水平居中</button>
+        <button class="align-btn" data-align="right" disabled>右对齐</button>
+        <button class="align-btn" data-align="top" disabled>顶对齐</button>
+        <button class="align-btn" data-align="centerY" disabled>垂直居中</button>
+        <button class="align-btn" data-align="bottom" disabled>底对齐</button>
+        <button class="align-btn" data-align="distH" disabled>水平等距</button>
+        <button class="align-btn" data-align="distV" disabled>垂直等距</button>
+      </div>
+      <div class="align-hint">选中 ≥2 个节点启用对齐；≥3 个节点启用等距分布。支持多选后一次操作。</div>
+    </div>
+    <div class="panel-block channel-box">
+      <div class="block-head"><span class="arrow">▾</span>通道盒 · Channel Box</div>
+      <div class="attr-rows" id="channelBox"><div class="ch-row"><label>对象</label><div style="color:var(--text3);font-size:10px;padding-left:2px">未选中</div></div></div>
+    </div>
+  </aside>
+</div>
+
+<aside class="report-drawer" id="reportDrawer" aria-hidden="true">
+  <div class="report-resize" id="reportResize" title="拖动可调整报告面板宽度"></div>
+  <div class="report-resize-corner" id="reportResizeCorner" title="拖动可调整报告面板大小"></div>
+  <div class="report-head" id="reportHead" title="拖动可上下移动报告面板">
+    <div class="grow"><b>全局架构校验报告</b><span id="reportSub">尚未扫描</span></div>
+    <button class="mini-btn" id="reportRefresh" title="重新扫描">⟳</button>
+    <button class="mini-btn" id="reportClose" title="关闭">×</button>
+  </div>
+  <div class="report-chips" id="reportChips"></div>
+  <div class="report-list" id="reportList"></div>
+</aside>
+
+<div class="mobile-tabs">
+  <button data-panel="left">☰ 大纲 / 函数</button>
+  <button data-panel="center" class="on">◧ 画布</button>
+  <button data-panel="right">⚙ 属性 / 对齐</button>
+</div>
+
+<div class="statusbar">
+  <span class="sb-msg" id="statusMsg">就绪 · 选择工具</span>
+  <div class="sb-right"><span id="sbSel">选择: 0</span><span id="sbObj">对象: 0</span><span id="sbFn">函数: 0</span><span id="sbTool">工具: 选择</span></div>
+</div>
+
+<input type="file" id="fileOpenNgd" accept=".ngd,.nwr,.json,application/json" hidden>
+<input type="file" id="fileImportFn" accept=".ngd,.nwr,.json,application/json" hidden>
+<input type="file" id="fileImportTorch" accept=".py,.txt,text/x-python" hidden>
+<input type="file" id="fileWeights" accept=".ngdw,.nwrw,.json,application/json" hidden>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/01-core.js"></script>
+<script src="assets/js/01b-view-act.js"></script>
+<script src="assets/js/02-render.js"></script>
+<script src="assets/js/03-files.js"></script>
+<script src="assets/js/04-dialogs.js"></script>
+<script src="assets/js/05-codegen.js"></script>
+<script src="assets/js/06-validate-import.js"></script>
+<script src="assets/js/07-bindings.js"></script>
+<script src="assets/js/08-subnet.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# 依赖与本地产物
+.build/node_modules/
+.build/test_out/
+.build/_bundle.check.js
+
+# 历史版本备份（仅本地保留）
+.backup/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
