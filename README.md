@@ -1,5 +1,7 @@
 # NGD · Neural Graph Designer
 
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Gitee](https://img.shields.io/badge/Gitee-charlieshu%2Fngd-red.svg)](https://gitee.com/charlieshu/ngd)
+
 神经图设计器：单页应用。从画布搭建神经网络，导出可运行的 PyTorch 代码。
 本目录同时提供**单文件分发版**与**多文件工程版**，两种形态功能完全一致。
 
