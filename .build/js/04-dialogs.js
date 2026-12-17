@@ -1,8 +1,8 @@
 /* ============================================================
  * NGD · Neural Graph Designer
  * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
- * SPDX-License-Identifier: GPL-3.0-or-later
- * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
+ * SPDX-License-Identifier: Apache-2.0
+ * 允许商用与二次开发；衍生作品须保留本声明、署名原作者 charlieshu 并声明改动。
  * ============================================================ */
 const DIALOGS={
   fn:`<div class="modal-mask" id="fnModal"><div class="modal mid"><div class="modal-title"><span id="fnModalTitle">新建神经函数</span><button class="x" data-close="fnModal">×</button></div>

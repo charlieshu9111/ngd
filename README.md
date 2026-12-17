@@ -55,19 +55,22 @@ node .build/build.js --multi    # 只生成多文件工程 app/
 
 ## 许可与署名 · License
 
-本项目采用 **[GNU General Public License v3.0 or later](LICENSE)** 授权，完整条款见 `LICENSE`，作者声明见 `NOTICE.md`。
+本项目采用 **[Apache License 2.0](LICENSE)** 授权，完整条款见 `LICENSE`，作者声明见 `NOTICE.md`。
 
 - ✅ **允许商业使用**（含闭源集成、销售、SaaS 服务）
 - ✅ **允许学习研究与二次开发**
-- ✅ **允许修改、再分发、移植到其它平台**
-- ⚠️ **必须署名原作者**：任何衍生作品需显著标注原作者 **charlieshu** 与原项目出处 <https://gitee.com/charlieshu/ngd>，建议写明：
-  > 基于 NGD · Neural Graph Designer（charlieshu）修改，遵循 GPL-3.0
-- ⚠️ **衍生作品必须公开源码**：不得以闭源形式发布，须以 GPL-3.0（或兼容许可证）公开完整源代码
-- ⚠️ **保留声明**：不得删除或篡改源码文件头、`LICENSE`、`NOTICE.md` 中的版权与许可信息
+- ✅ **允许修改、再分发、移植到其它平台**，含闭源衍生
+- ⚠️ **必须保留声明与署名**（许可证第 4 条，强制）：分发时须保留 `LICENSE` 全文与 `NOTICE.md`，并保留原作者 **charlieshu** 与原项目出处 <https://gitee.com/charlieshu/ngd>
+- ⚠️ **必须声明改动**（许可证第 4(b) 条，强制）：修改过的文件需注明改动内容
+- 💡 **作者请求**（非许可证条款）：请在衍生作品显著位置署名「基于 NGD · Neural Graph Designer（charlieshu）修改」，并公开其完整源代码、同样附带 NOTICE 与署名信息；请勿使用本项目名称或标识误导用户认为衍生作品由原作者官方发布
 
 ```
-SPDX-License-Identifier: GPL-3.0-or-later
+SPDX-License-Identifier: Apache-2.0
 ```
+
+> 说明：Apache-2.0 属宽松许可，**不强制**衍生作品开源（copyleft 是 GPL-3.0 的特性）。
+> 若你希望以许可证强制他人开源，请改用 GPL-3.0；本项目默认采用 Apache-2.0，
+> 署名与声明改动由许可证强制，公开源码与署名由上述作者请求倡导。
 
 ## 文件格式
 

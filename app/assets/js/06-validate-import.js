@@ -1,8 +1,8 @@
 /* ============================================================
  * NGD · Neural Graph Designer
  * Copyright (c) 2026 charlieshu — https://gitee.com/charlieshu/ngd
- * SPDX-License-Identifier: GPL-3.0-or-later
- * 允许商用与二次开发；衍生作品须署名原作者 charlieshu 并公开源码。
+ * SPDX-License-Identifier: Apache-2.0
+ * 允许商用与二次开发；衍生作品须保留本声明、署名原作者 charlieshu 并声明改动。
  * ============================================================ */
 const ISSUE_CAT={shape:'形状不匹配',isolated:'无输入 / 孤立节点',deadend:'未连接输出',param:'参数非法值',cycle:'循环依赖',ref:'引用缺失'};
 const CAT_ORDER={shape:0,isolated:1,deadend:2,param:3,cycle:4,ref:5};

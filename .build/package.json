@@ -6,7 +6,7 @@
   "version": "2.2.0",
   "description": "NGD · Neural Graph Designer — 神经图设计器：可视化搭建神经网络并导出 PyTorch 代码",
   "author": "charlieshu",
-  "license": "GPL-3.0-or-later",
+  "license": "Apache-2.0",
   "homepage": "https://gitee.com/charlieshu/ngd",
   "repository": {
     "type": "git",
