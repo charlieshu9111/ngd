@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Gitee](https://img.shields.io/badge/Gitee-charlieshu%2Fngd-red.svg)](https://gitee.com/charlieshu/ngd)
 
-[中文](README.en.md) · **English**
+[中文](README.zh-CN.md) · **English**
 
 A single-page visual designer for neural networks: build the architecture on a canvas, then export runnable PyTorch code.
 This repository ships **two builds of the same application** — a single-file distribution and a multi-file project — generated from one source tree, so they never drift apart.
