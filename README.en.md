@@ -2,8 +2,6 @@
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Gitee](https://img.shields.io/badge/Gitee-charlieshu%2Fngd-red.svg)](https://gitee.com/charlieshu/ngd)
 
-> Source repository (Gitee): https://gitee.com/charlieshu/ngd — Originally published on Gitee; this repository is a synced mirror on GitHub.
-
 [中文](README.md) · **English**
 
 A single-page visual designer for neural networks: build the architecture on a canvas, then export runnable PyTorch code.
@@ -137,3 +135,7 @@ node .build/test-v22.js       # trackpad two-finger pan, annotation corner links
 ```
 
 The tests drive your local Edge (`C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`) and syntax-check every generated Python file with `python -m py_compile`.
+
+---
+
+> Source repository (Gitee): https://gitee.com/charlieshu/ngd — Originally published on Gitee; this repository is a synced mirror on GitHub.
