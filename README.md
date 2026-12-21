@@ -2,6 +2,8 @@
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Gitee](https://img.shields.io/badge/Gitee-charlieshu%2Fngd-red.svg)](https://gitee.com/charlieshu/ngd)
 
+> 项目源地址（Gitee）：https://gitee.com/charlieshu/ngd — 本项目首发于 Gitee，此仓库为 GitHub 同步镜像。
+
 **中文** · [English](README.en.md)
 
 神经图设计器：单页应用。从画布搭建神经网络，导出可运行的 PyTorch 代码。

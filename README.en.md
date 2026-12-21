@@ -2,6 +2,8 @@
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Gitee](https://img.shields.io/badge/Gitee-charlieshu%2Fngd-red.svg)](https://gitee.com/charlieshu/ngd)
 
+> Source repository (Gitee): https://gitee.com/charlieshu/ngd — Originally published on Gitee; this repository is a synced mirror on GitHub.
+
 [中文](README.md) · **English**
 
 A single-page visual designer for neural networks: build the architecture on a canvas, then export runnable PyTorch code.
