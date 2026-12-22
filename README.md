@@ -1,8 +1,12 @@
 # NGD · Neural Graph Designer
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Gitee](https://img.shields.io/badge/Gitee-charlieshu%2Fngd-red.svg)](https://gitee.com/charlieshu/ngd)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Gitee](https://img.shields.io/badge/Gitee-charlieshu%2Fngd-red.svg)](https://gitee.com/charlieshu/ngd) [![Live Demo](https://img.shields.io/badge/Live%20Demo-online-brightgreen.svg)](https://charlieshu9111.github.io/ngd/)
 
 **English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md)
+
+**Live Demo** · [Try online](https://charlieshu9111.github.io/ngd/) · [About / 介绍](https://charlieshu9111.github.io/ngd/intro.html)
+
+![NGD demo](assets/NGD-demo.gif)
 
 A single-page visual designer for neural networks: build the architecture on a canvas, then export runnable PyTorch code.
 This repository ships **two builds of the same application** — a single-file distribution and a multi-file project — generated from one source tree, so they never drift apart.

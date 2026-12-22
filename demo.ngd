@@ -1,0 +1,381 @@
+{
+  "format": "ngd-project",
+  "version": 2,
+  "app": "NGD",
+  "savedAt": "2026-12-22T04:27:01.676Z",
+  "state": {
+    "nodes": [
+      {
+        "id": "n32",
+        "type": "io",
+        "x": 120,
+        "y": 330,
+        "w": 130,
+        "h": 64,
+        "label": "Input",
+        "desc": "张量入口",
+        "shape": "1×3×32×32",
+        "act": "Linear",
+        "note": "",
+        "tags": "",
+        "lrW": 0.001,
+        "lrB": 0.001,
+        "weights": null,
+        "shapeIn": "",
+        "shapeOut": "",
+        "role": "in",
+        "_silent": true,
+        "params": null
+      },
+      {
+        "id": "n33",
+        "type": "conv",
+        "x": 340,
+        "y": 200,
+        "w": 136,
+        "h": 60,
+        "label": "Conv2d 3→16",
+        "desc": "undefined→undefined · undefined×undefined sundefined pundefined",
+        "shape": "1×3××30×30",
+        "act": "ReLU",
+        "note": "",
+        "tags": "",
+        "lrW": 0.001,
+        "lrB": 0.001,
+        "weights": null,
+        "shapeIn": "",
+        "shapeOut": "",
+        "params": {
+          "out": 16,
+          "k": 3
+        },
+        "_silent": true
+      },
+      {
+        "id": "n34",
+        "type": "pool",
+        "x": 560,
+        "y": 200,
+        "w": 120,
+        "h": 56,
+        "label": "MaxPool 2×2",
+        "desc": "MaxPool 2×2 s2",
+        "shape": "1×3×15×15",
+        "act": "Linear",
+        "note": "",
+        "tags": "",
+        "lrW": 0.001,
+        "lrB": 0.001,
+        "weights": null,
+        "shapeIn": "",
+        "shapeOut": "",
+        "params": {
+          "k": 2
+        },
+        "_silent": true
+      },
+      {
+        "id": "n35",
+        "type": "conv",
+        "x": 780,
+        "y": 200,
+        "w": 136,
+        "h": 60,
+        "label": "Conv2d 16→32",
+        "desc": "undefined→undefined · undefined×undefined sundefined pundefined",
+        "shape": "1×3××13×13",
+        "act": "ReLU",
+        "note": "",
+        "tags": "",
+        "lrW": 0.001,
+        "lrB": 0.001,
+        "weights": null,
+        "shapeIn": "",
+        "shapeOut": "",
+        "params": {
+          "out": 32,
+          "k": 3
+        },
+        "_silent": true
+      },
+      {
+        "id": "n36",
+        "type": "pool",
+        "x": 1000,
+        "y": 200,
+        "w": 120,
+        "h": 56,
+        "label": "MaxPool 2×2",
+        "desc": "MaxPool 2×2 s2",
+        "shape": "1×3×6×6",
+        "act": "Linear",
+        "note": "",
+        "tags": "",
+        "lrW": 0.001,
+        "lrB": 0.001,
+        "weights": null,
+        "shapeIn": "",
+        "shapeOut": "",
+        "params": {
+          "k": 2
+        },
+        "_silent": true
+      },
+      {
+        "id": "n37",
+        "type": "reshape",
+        "x": 1000,
+        "y": 460,
+        "w": 124,
+        "h": 58,
+        "label": "Flatten",
+        "desc": "Flatten 展平",
+        "shape": "1×8192",
+        "act": "Linear",
+        "note": "",
+        "tags": "",
+        "lrW": 0.001,
+        "lrB": 0.001,
+        "weights": null,
+        "shapeIn": "",
+        "shapeOut": "1×8192",
+        "_silent": true,
+        "params": {
+          "op": "Flatten",
+          "start_dim": 1,
+          "shape": "-1, 128",
+          "dims": "0,2,1,3",
+          "dim": 1
+        }
+      },
+      {
+        "id": "n38",
+        "type": "fc",
+        "x": 1220,
+        "y": 460,
+        "w": 132,
+        "h": 58,
+        "label": "FC 8192→128",
+        "desc": "8192→直连→128",
+        "shape": "1×128",
+        "act": "ReLU",
+        "note": "",
+        "tags": "",
+        "lrW": 0.001,
+        "lrB": 0.001,
+        "weights": null,
+        "shapeIn": "",
+        "shapeOut": "",
+        "params": {
+          "in": 8192,
+          "out": 128
+        },
+        "_silent": true
+      },
+      {
+        "id": "n39",
+        "type": "fc",
+        "x": 1440,
+        "y": 460,
+        "w": 132,
+        "h": 58,
+        "label": "FC 128→10",
+        "desc": "128→直连→10",
+        "shape": "1×10",
+        "act": "ReLU",
+        "note": "",
+        "tags": "",
+        "lrW": 0.001,
+        "lrB": 0.001,
+        "weights": null,
+        "shapeIn": "",
+        "shapeOut": "",
+        "params": {
+          "in": 128,
+          "out": 10
+        },
+        "_silent": true
+      },
+      {
+        "id": "n40",
+        "type": "io",
+        "x": 1660,
+        "y": 460,
+        "w": 130,
+        "h": 64,
+        "label": "Output",
+        "desc": "张量入口",
+        "shape": "1×10",
+        "act": "Linear",
+        "note": "",
+        "tags": "",
+        "lrW": 0.001,
+        "lrB": 0.001,
+        "weights": null,
+        "shapeIn": "",
+        "shapeOut": "",
+        "role": "out",
+        "_silent": true,
+        "params": null
+      }
+    ],
+    "edges": [
+      {
+        "id": "e41",
+        "from": "n32",
+        "to": "n33",
+        "kind": "forward",
+        "color": "#8f8f8f",
+        "fo": null,
+        "toPort": 0,
+        "fromPort": 0
+      },
+      {
+        "id": "e42",
+        "from": "n33",
+        "to": "n34",
+        "kind": "forward",
+        "color": "#8f8f8f",
+        "fo": null,
+        "toPort": 0,
+        "fromPort": 0
+      },
+      {
+        "id": "e43",
+        "from": "n34",
+        "to": "n35",
+        "kind": "forward",
+        "color": "#8f8f8f",
+        "fo": null,
+        "toPort": 0,
+        "fromPort": 0
+      },
+      {
+        "id": "e44",
+        "from": "n35",
+        "to": "n36",
+        "kind": "forward",
+        "color": "#8f8f8f",
+        "fo": null,
+        "toPort": 0,
+        "fromPort": 0
+      },
+      {
+        "id": "e45",
+        "from": "n36",
+        "to": "n37",
+        "kind": "forward",
+        "color": "#8f8f8f",
+        "fo": null,
+        "toPort": 0,
+        "fromPort": 0
+      },
+      {
+        "id": "e46",
+        "from": "n37",
+        "to": "n38",
+        "kind": "forward",
+        "color": "#8f8f8f",
+        "fo": null,
+        "toPort": 0,
+        "fromPort": 0
+      },
+      {
+        "id": "e47",
+        "from": "n38",
+        "to": "n39",
+        "kind": "forward",
+        "color": "#8f8f8f",
+        "fo": null,
+        "toPort": 0,
+        "fromPort": 0
+      },
+      {
+        "id": "e48",
+        "from": "n39",
+        "to": "n40",
+        "kind": "forward",
+        "color": "#8f8f8f",
+        "fo": null,
+        "toPort": 0,
+        "fromPort": 0
+      }
+    ],
+    "fnLib": [
+      {
+        "id": "fnA",
+        "kind": "layers",
+        "name": "FeatureEncoder",
+        "color": "#43c4c4",
+        "note": "两层卷积特征提取器",
+        "inputs": [
+          {
+            "name": "x",
+            "shape": "1×3×32×32"
+          }
+        ],
+        "hidden": [
+          {
+            "kind": "conv",
+            "params": "32",
+            "act": "ReLU",
+            "shape": "1×32×32×32",
+            "fnRef": ""
+          },
+          {
+            "kind": "conv",
+            "params": "64",
+            "act": "ReLU",
+            "shape": "1×64×32×32",
+            "fnRef": ""
+          }
+        ],
+        "outputs": [
+          {
+            "name": "feat",
+            "shape": "1×64×32×32"
+          }
+        ]
+      },
+      {
+        "id": "fnB",
+        "kind": "layers",
+        "name": "TemporalHead",
+        "color": "#a988d4",
+        "note": "展平并映射到 128 维特征",
+        "inputs": [
+          {
+            "name": "feat",
+            "shape": "1×64×32×32"
+          }
+        ],
+        "hidden": [
+          {
+            "kind": "dense",
+            "params": "128",
+            "act": "ReLU",
+            "shape": "1×128",
+            "fnRef": ""
+          }
+        ],
+        "outputs": [
+          {
+            "name": "h",
+            "shape": "1×128"
+          }
+        ]
+      }
+    ],
+    "actLib": {},
+    "fanoutGroups": [],
+    "groups": [],
+    "annotations": [],
+    "view": {
+      "x": 30,
+      "y": -369.9677734375,
+      "w": 1850,
+      "h": 1463.935546875
+    },
+    "projectName": "demo.ngd"
+  }
+}

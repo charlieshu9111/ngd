@@ -1,8 +1,12 @@
 # NGD · Neural Graph Designer
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Gitee](https://img.shields.io/badge/Gitee-charlieshu%2Fngd-red.svg)](https://gitee.com/charlieshu/ngd)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Gitee](https://img.shields.io/badge/Gitee-charlieshu%2Fngd-red.svg)](https://gitee.com/charlieshu/ngd) [![Live Demo](https://img.shields.io/badge/Live%20Demo-online-brightgreen.svg)](https://charlieshu9111.github.io/ngd/)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · **Русский**
+
+**Демо** · [Попробовать онлайн](https://charlieshu9111.github.io/ngd/) · [О проекте](https://charlieshu9111.github.io/ngd/intro.html)
+
+![Демо NGD](assets/NGD-demo.gif)
 
 Конструктор нейронных графов: одностраничное приложение. Собирайте нейронную сеть на холсте и экспортируйте готовый к запуску код PyTorch.
 Репозиторий содержит **две версии одного приложения** — однофайловую и многофайловую, созданные из одного дерева исходников, поэтому они никогда не расходятся.

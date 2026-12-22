@@ -1,8 +1,12 @@
 # NGD · Neural Graph Designer
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Gitee](https://img.shields.io/badge/Gitee-charlieshu%2Fngd-red.svg)](https://gitee.com/charlieshu/ngd)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Gitee](https://img.shields.io/badge/Gitee-charlieshu%2Fngd-red.svg)](https://gitee.com/charlieshu/ngd) [![Live Demo](https://img.shields.io/badge/Live%20Demo-online-brightgreen.svg)](https://charlieshu9111.github.io/ngd/)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **日本語** · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md)
+
+**デモ** · [オンラインで試す](https://charlieshu9111.github.io/ngd/) · [紹介](https://charlieshu9111.github.io/ngd/intro.html)
+
+![NGD デモ](assets/NGD-demo.gif)
 
 ニューラル グラフ デザイナー：シングルページ アプリケーション。キャンバス上でニューラル ネットワークを構築し、実行可能な PyTorch コードをエクスポートします。
 このディレクトリには**単一ファイル配布版**と**複数ファイル プロジェクト版**の両方が含まれており、どちらも同じソースから生成されるため機能は完全に同一です。

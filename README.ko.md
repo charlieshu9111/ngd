@@ -1,8 +1,11 @@
 # NGD · Neural Graph Designer
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Gitee](https://img.shields.io/badge/Gitee-charlieshu%2Fngd-red.svg)](https://gitee.com/charlieshu/ngd)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Gitee](https://img.shields.io/badge/Gitee-charlieshu%2Fngd-red.svg)](https://gitee.com/charlieshu/ngd) [![Live Demo](https://img.shields.io/badge/Live%20Demo-online-brightgreen.svg)](https://charlieshu9111.github.io/ngd/)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **한국어** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md)
+**데모** · [온라인 체험](https://charlieshu9111.github.io/ngd/) · [소개](https://charlieshu9111.github.io/ngd/intro.html)
+
+![NGD 데모](assets/NGD-demo.gif)
 
 신경 그래프 디자이너: 단일 페이지 애플리케이션입니다. 캔버스에서 신경망을 구성하고 실행 가능한 PyTorch 코드를 내보냅니다.
 이 디렉터리는 **단일 파일 배포판**과 **다중 파일 프로젝트판**을 함께 제공하며, 두 형태는 동일한 소스에서 생성되어 기능이 완전히 같습니다.

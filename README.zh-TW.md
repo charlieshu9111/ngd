@@ -1,8 +1,12 @@
 # NGD · Neural Graph Designer
 
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Gitee](https://img.shields.io/badge/Gitee-charlieshu%2Fngd-red.svg)](https://gitee.com/charlieshu/ngd)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![Gitee](https://img.shields.io/badge/Gitee-charlieshu%2Fngd-red.svg)](https://gitee.com/charlieshu/ngd) [![Live Demo](https://img.shields.io/badge/Live%20Demo-online-brightgreen.svg)](https://charlieshu9111.github.io/ngd/)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **繁體中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md)
+
+**線上試用** · [立即體驗](https://charlieshu9111.github.io/ngd/) · [專案介紹](https://charlieshu9111.github.io/ngd/intro.html)
+
+![NGD 示範](assets/NGD-demo.gif)
 
 神經圖設計器：單頁應用程式。從畫布搭建神經網路，匯出可執行的 PyTorch 程式碼。
 本目錄同時提供**單檔案散發版**與**多檔案工程版**，兩種形態功能完全一致。
