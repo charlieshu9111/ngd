@@ -4,7 +4,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · **Español** · [Português](README.pt-BR.md) · [Русский](README.ru.md)
 
-**Demo** · [Probar en línea](https://charlieshu9111.github.io/ngd/) · [Acerca de](https://charlieshu9111.github.io/ngd/intro.html)
+**Demo** · [Probar en línea](https://charlieshu9111.github.io/ngd/)
 
 ![Demo de NGD](assets/NGD-demo.gif)
 

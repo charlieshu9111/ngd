@@ -4,7 +4,7 @@
 
 [English](README.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md)
 
-**在线演示** · [立即体验](https://charlieshu9111.github.io/ngd/) · [项目介绍](https://charlieshu9111.github.io/ngd/intro.html)
+**在线演示** · [立即体验](https://charlieshu9111.github.io/ngd/)
 
 ![NGD 演示](assets/NGD-demo.gif)
 
